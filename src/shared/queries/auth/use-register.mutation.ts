@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import * as authService from "../../services/auth.service";
 import { RegisterHttpParams } from "../../interfaces/http/register";
 
-export const useRegisterMutationKey = () => {
+export const useRegisterMutation = () => {
   const mutation = useMutation({
     mutationFn: (userData: RegisterHttpParams) =>
       authService.register(userData),

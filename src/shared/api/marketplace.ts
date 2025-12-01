@@ -1,4 +1,14 @@
 import axio, { AxiosInstance } from "axios";
+import { Platform } from "react-native";
+
+const getBaseURL = () => {
+  return Platform.select({
+    ios: "http://localhost:3001",
+    android: "http://10.0.2.2:3001",
+  });
+};
+
+const baseURL = getBaseURL();
 
 export class MarketplaceAPIClient {
   private instance: AxiosInstance;
@@ -6,7 +16,7 @@ export class MarketplaceAPIClient {
 
   constructor() {
     this.instance = axio.create({
-      baseURL: "",
+      baseURL,
     });
   }
 
