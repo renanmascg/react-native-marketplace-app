@@ -7,9 +7,3 @@ export interface RegisterHttpParams {
   password: string;
   avatarUrl?: string;
 }
-
-export interface RegisterHttpResponse {
-  token: string;
-  refreshToken: string;
-  user: UserInterface;
-}
