@@ -6,9 +6,9 @@ export default function App() {
     name: "User teste",
   };
 
-  if (userData) {
-    return <Redirect href="/(private)/home" />;
-  }
+  // if (userData) {
+  //   return <Redirect href="/(private)/home" />;
+  // }
 
   return <Redirect href="/login" />;
 }
