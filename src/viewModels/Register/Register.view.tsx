@@ -1,19 +1,18 @@
-import { View, Text, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Alert } from "react-native";
 import React, { FC } from "react";
 import { useRegisterViewModel } from "./useRegister.viewModel";
-import { AppInput } from "../../shared/components/AppInput";
 import { AppInputController } from "../../shared/components/AppInputController";
 import { AuthFormHeader } from "../../shared/components/AuthFormHeader";
 import { router } from "expo-router";
 import { KeyboardContainer } from "../../shared/components/KeyboardContainer";
 import { AppButton } from "../../shared/components/AppButton";
+import { Ionicons } from "@expo/vector-icons";
 
 export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
   onSubmit,
   control,
+  handleSelectAvatar,
 }) => {
-  const [email, setEmail] = React.useState("");
-
   return (
     <KeyboardContainer>
       <ScrollView className="flex-1 px-[40px]">
@@ -21,6 +20,10 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
           title="Crie sua conta"
           subtitle="Informe os seus dados pessoais e de acesso"
         />
+        <TouchableOpacity onPress={handleSelectAvatar}>
+          <Ionicons name="cloud-upload-outline" size={32} />
+        </TouchableOpacity>
+
         <AppInputController
           label="NOME"
           leftIcon="person-outline"
@@ -65,7 +68,9 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
           secureTextEntry
         />
 
-        <AppButton className="mt-6" onPress={onSubmit}>Registrar</AppButton>
+        <AppButton className="mt-6" onPress={onSubmit}>
+          Registrar
+        </AppButton>
 
         <View className="mt-16">
           <Text className="text-base text-gray-300 mb-6">
